@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Am Flughafen</title>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    /* --- Layout Basis --- */
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: system-ui, sans-serif;
+    }
+
+    #scene {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* --- Charaktere (3 Slots) --- */
+    .character {
+      position: absolute;
+      bottom: 2%;
+      max-height: 90%;
+      max-width: 55vw;
+      transition: opacity .3s ease;
+    }
+
+    .left {
+      left: 1%;
+    }
+
+    .middle {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .right {
+      right: 1%;
+    }
+
+    /* --- Dialogbox --- */
+    .dialogue-box {
+      position: absolute;
+      bottom: 2%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80%;
+      background: rgba(0, 0, 0, .7);
+      color: #fff;
+      padding: 20px;
+      font-size: 18px;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    /* --- Codeblock in Fragen/Texten --- */
+    .code-block {
+      background: rgba(0, 0, 0, 0.5);
+      color: #00ffcc;
+      font-family: monospace;
+      padding: 12px;
+      border-radius: 6px;
+      margin-top: 10px;
+      display: inline-block;
+      text-align: left;
+      white-space: pre-line;
+    }
+
+    /* --- Fokusbild (Objekt im Zentrum) --- */
+    #focusImage {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      max-height: 60%;
+      max-width: 60%;
+      z-index: 10;
+      display: none;
+      pointer-events: none;
+    }
+
+    /* --- Quizcontainer --- */
+    #quizBox {
+      z-index: 20;
+    }
+
+    /* --- Effekte --- */
+    @keyframes shakeKey {
+      0% {
+        transform: translate(0px, 0px);
+      }
+
+      25% {
+        transform: translate(4px, 0px);
+      }
+
+      50% {
+        transform: translate(-4px, 0px);
+      }
+
+      75% {
+        transform: translate(4px, 0px);
+      }
+
+      100% {
+        transform: translate(0px, 0px);
+      }
+    }
+
+    .shake {
+      animation: shakeKey .3s ease-in-out;
+    }
+
+    /* Leucht-/Blitz-Spot in einer Ecke */
+    #corner-glow {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(255, 255, 255, .8) 0%, rgba(255, 255, 255, 0) 60%);
+      opacity: 0;
+      transition: opacity .2s, transform .2s;
+      z-index: 5;
+    }
+
+    /* --- Entry-Animationen --- */
+    @keyframes enterFromLeft {
+      from {
+        transform: translate(-150%, 0);
+        opacity: 0;
+      }
+
+      to {
+        transform: translate(0, 0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes enterFromBottom {
+      from {
+        transform: translate(-50%, 100%);
+        opacity: 0;
+      }
+
+      to {
+        transform: translate(-50%, 0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes enterFromRight {
+      from {
+        transform: translate(150%, 0);
+        opacity: 0;
+      }
+
+      to {
+        transform: translate(0, 0);
+        opacity: 1;
+      }
+    }
+
+    .animate-left {
+      animation: enterFromLeft .5s ease forwards;
+    }
+
+    .animate-middle {
+      animation: enterFromBottom .5s ease forwards;
+    }
+
+    .animate-right {
+      animation: enterFromRight .5s ease forwards;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="scene">
+    <img id="leftCharacter" class="character left" src="" alt="">
+    <img id="middleCharacter" class="character middle" src="" alt="">
+    <img id="rightCharacter" class="character right" src="" alt="">
+    <img id="focusImage" alt="">
+    <div id="dialogueBox" class="dialogue-box"></div>
+  </div>
+
+  <!-- Dialog/Quiz/Flow-Daten -->
+  <script id="dialogData" type="application/json">
+  [
+    {
+      "id": "intro1",
+      "type": "dialog",
+      "bg": "bg_airport.png",
+      "left": "rick_excited.png",   "leftAnimation": true,
+      "middle": "hassan_happy.png",    "middleAnimation": true,
+      "right": "alex_excited1.png","rightAnimation": true,
+      "text": "Axel Arigato: Jungs, endlich ist es soweit, wir fliegen nach Tokio. Mein Puls rast.",
+      "speaker": "right",
+      "next": "intro2"
+    },
+    {
+      "id": "intro2",
+      "type": "dialog",
+      "left": "rick_excited.png",
+      "middle": "hassan_happy.png", 
+      "right": "alex_excited2.png",
+      "text": "Hassan Abe: Ich schwöre, ich konnte nicht schlafen. Es ist einfach so geil.",
+      "speaker": "center",
+      "next": "intro3"
+    },
+    {
+      "id": "intro3",
+      "type": "dialog",
+      "left": "rick_excited.png",
+      "text": "Ricki Satoshi: Wahrlich! Der Sprech ist echt.",
+      "speaker": "left",
+      "next": "intro4"
+    },
+    {
+      "id": "intro4",
+      "type": "dialog",
+      "text": "Axel Arigato: Es ist soweit. Das Boarding startet.",
+      "speaker": "right",
+      "next": "intro5"
+    },
+    {
+      "id": "intro5",
+      "type": "dialog",
+      "text": "Alle: <span style= 'font-weight: bold;'>Lets gooo!!!!</span>",
+      "speaker": "none",
+      "next": "end"
+    },
+    {
+    "id": "end",
+    "type": "end",
+    "text": "Du hast Level 1 abgeschlossen.",
+    "button": {
+      "text": "Weiter zu Level 2",
+      "href": "level2.html"
+    }
+  }
+  ]
+  </script>
+
+  <script src="level.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Die Tokio-Chroniken</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <div class="story-box">
+      <h1>Die Tokio-Chroniken
+      </h1>
+      <p>
+        Endlich ist es soweit. <span style='color:#22AA11;'>Hassan Abe</span>, <span style='color:#FF1111;'>Axel Arigato</span> und <span style='color:#1111FF;'>Ricki Satoshi</span> stehen am Frankfurter Flughafen. In Kürze wird ihr Flugzeug abheben und sie ins Land der aufgehenden Sonne bringen.<br>
+        Tokio wartet auf sie. Was werden sie erleben und wie kommen sie am schnellsten an einen japanischen Pass? <br>それとも、街が彼女を飲み込んでしまうのでしょうか？
+      </p>
+    </div>
+
+    <div class="start-box">
+      <button onclick="startGame()">Spiel starten</button>
+    </div>
+
+  </div>
+
+<!-- <div class="blitz-top-right"></div>
+<div class="blitz-mid-left"></div> -->
+<div id="edgeGlow"></div>
+
+
+
+  <script>
+    function startGame() {
+      window.location.href = "levels/level1.html";
+    }
+    function triggerBlitz(blitzEl, minDelay = 2000, maxDelay = 4000) {
+  const duration = Math.random() * 100 + 80;
+  blitzEl.style.opacity = '0.8';
+  setTimeout(() => {
+    blitzEl.style.opacity = '0';
+  }, duration);
+
+  const next = Math.random() * (maxDelay - minDelay) + minDelay;
+  setTimeout(() => triggerBlitz(blitzEl, minDelay, maxDelay), next);
+}
+
+const topRightBlitz = document.querySelector('.blitz-top-right');
+const midLeftBlitz = document.querySelector('.blitz-mid-left');
+
+triggerBlitz(topRightBlitz);
+triggerBlitz(midLeftBlitz);
+  </script>
+</body>
+</html>
